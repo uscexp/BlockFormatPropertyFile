@@ -6,10 +6,11 @@ Java library for a hierarchical, block-style property file format (`.bfpf`) with
 ## Build & Test
 ```bash
 mvn clean install          # build + run tests
-mvn test                   # tests only (JUnit 4, Mockito)
+mvn test                   # tests only (JUnit 5 / Jupiter, Mockito)
 mvn install -P release     # release build (GPG signing, sources, javadoc)
 ```
 Tests must match `**/*Test.java` or `**/*Tests.java`; classes named `Abstract*` or `AllTests` are excluded by Surefire.
+Test imports should use `org.junit.jupiter.api.*`; legacy `@Test(expected=...)` has been migrated to `assertThrows(...)`.
 
 ## Architecture: 3-Stage Pipeline
 ```
@@ -73,11 +74,13 @@ All query/filter conditions in `criteriastrategy/` implement `CriteriaStrategy`.
 ## Key Dependencies
 - **`com.github.uscexp:parboiled.extension`** – PEG parser framework; drives `PropertyFileParser` and all `Ast*TreeNode` classes.
 - **`com.github.uscexp:jDotNotation`** – base class for `DotNotationAccessor`; enables `element.field[index]` path navigation.
-- Both are SNAPSHOT artifacts; must be available in local Maven repo or configured snapshot repository.
+- **`org.junit.jupiter:junit-jupiter`** and **`org.mockito:mockito-junit-jupiter`** – current test stack for unit tests.
+- **`com.google.guava:guava`** – replaces the legacy `guava-collections` artifact.
+- `parboiled.extension` and `jDotNotation` are SNAPSHOT artifacts; they must be available in local Maven repo or configured snapshot repository.
 
 ## Important Notes
 - `PropertyFileInterpreter` is a **singleton** – do not instantiate directly.
 - `PropertyFile` extends `PropertyStruct`, so all struct-level accessors are available on the root object.
 - Schema validation returns `ListMultimap<LogLevel, String>` (levels: `INFO`, `WARNING`, `ERROR` from `schemavalidation/LogLevel.java`); check for `ERROR` entries to determine validity.
-- Java source/target level is **1.8**.
+- Compiler is currently configured via `maven-compiler-plugin` with `<release>26</release>` in `pom.xml`.
 
