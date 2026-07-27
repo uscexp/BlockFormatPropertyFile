@@ -3,7 +3,7 @@ package com.github.uscexp.blockformatpropertyfile.parser;
 import static org.junit.Assert.assertNotNull;
 
 import org.junit.Test;
-import org.parboiled.Parboiled;
+import org.parboiled.parser.Parboiled;
 
 import com.github.uscexp.parboiled.extension.nodes.AstTreeNode;
 import com.github.uscexp.parboiled.extension.parser.Parser;

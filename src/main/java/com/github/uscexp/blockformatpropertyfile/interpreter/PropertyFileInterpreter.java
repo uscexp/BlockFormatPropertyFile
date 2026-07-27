@@ -6,7 +6,7 @@ package com.github.uscexp.blockformatpropertyfile.interpreter;
 import java.util.Date;
 import java.util.UUID;
 
-import org.parboiled.Parboiled;
+import org.parboiled.parser.Parboiled;
 
 import com.github.uscexp.blockformatpropertyfile.PropertyFile;
 import com.github.uscexp.blockformatpropertyfile.exception.PropertyFileException;

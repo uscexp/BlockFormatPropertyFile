@@ -1,7 +1,7 @@
 
 package com.github.uscexp.blockformatpropertyfile.parser;
 
-import org.parboiled.BaseParser;
+import org.parboiled.parser.BaseParser;
 import org.parboiled.Context;
 import org.parboiled.Rule;
 
