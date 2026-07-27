@@ -3,14 +3,13 @@
  */
 package com.github.uscexp.blockformatpropertyfile;
 
-import static org.hamcrest.CoreMatchers.endsWith;
-import static org.hamcrest.CoreMatchers.instanceOf;
-import static org.hamcrest.CoreMatchers.nullValue;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.spy;
 
@@ -21,7 +20,7 @@ import java.nio.charset.Charset;
 import java.util.Calendar;
 import java.util.Date;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.github.uscexp.blockformatpropertyfile.exception.PropertyFileException;
 import com.github.uscexp.blockformatpropertyfile.exception.SchemaValidationException;
@@ -189,7 +188,7 @@ public class PropertyFileTest {
 
 		spyPropertyFile.load();
 
-		assertThat(spyPropertyFile.get("a.var1"), instanceOf(Double.class));
+		assertInstanceOf(Double.class, spyPropertyFile.get("a.var1"));
 	}
 
 	@Test
@@ -204,7 +203,7 @@ public class PropertyFileTest {
 
 		spyPropertyFile.load();
 
-		assertThat(spyPropertyFile.get("a.var1"), instanceOf(Long.class));
+		assertInstanceOf(Long.class, spyPropertyFile.get("a.var1"));
 	}
 
 	@Test
@@ -217,12 +216,9 @@ public class PropertyFileTest {
 				+ "}";
 		PropertyFile spyPropertyFile = preparePropertyFile(schema, properties);
 
-		try {
-			spyPropertyFile.load();
-		} catch (PropertyFileException e) {
-			assertThat(e.getCause(), instanceOf(SchemaValidationException.class));
-			assertThat(e.getCause().getMessage(), endsWith("value does not match regEx \\d{4}]"));
-		}
+		PropertyFileException e = assertThrows(PropertyFileException.class, spyPropertyFile::load);
+		assertInstanceOf(SchemaValidationException.class, e.getCause());
+		assertTrue(e.getCause().getMessage().endsWith("value does not match regEx \\d{4}]"));
 	}
 
 	@Test
@@ -237,7 +233,7 @@ public class PropertyFileTest {
 
 		spyPropertyFile.load();
 
-		assertThat(spyPropertyFile.get("a.var1"), instanceOf(Boolean.class));
+		assertInstanceOf(Boolean.class, spyPropertyFile.get("a.var1"));
 	}
 
 	@Test
@@ -252,7 +248,7 @@ public class PropertyFileTest {
 
 		spyPropertyFile.load();
 
-		assertThat(spyPropertyFile.get("a.var1"), instanceOf(String.class));
+		assertInstanceOf(String.class, spyPropertyFile.get("a.var1"));
 	}
 
 	@Test
@@ -267,7 +263,7 @@ public class PropertyFileTest {
 
 		spyPropertyFile.load();
 
-		assertThat(spyPropertyFile.get("a.var1"), instanceOf(Date.class));
+		assertInstanceOf(Date.class, spyPropertyFile.get("a.var1"));
 	}
 
 	@Test
@@ -282,7 +278,7 @@ public class PropertyFileTest {
 
 		spyPropertyFile.load();
 
-		assertThat(spyPropertyFile.get("a.var1"), instanceOf(Date.class));
+		assertInstanceOf(Date.class, spyPropertyFile.get("a.var1"));
 	}
 
 	@Test
@@ -298,8 +294,8 @@ public class PropertyFileTest {
 
 		spyPropertyFile.load();
 
-		assertThat(spyPropertyFile.get("a.var1"), nullValue());
-		assertThat(spyPropertyFile.get("a.var2"), instanceOf(Boolean.class));
+		assertNull(spyPropertyFile.get("a.var1"));
+		assertInstanceOf(Boolean.class, spyPropertyFile.get("a.var2"));
 	}
 
 	@Test
@@ -313,12 +309,9 @@ public class PropertyFileTest {
 				+ "}";
 		PropertyFile spyPropertyFile = preparePropertyFile(schema, properties);
 
-		try {
-			spyPropertyFile.load();
-		} catch (PropertyFileException e) {
-			assertThat(e.getCause(), instanceOf(SchemaValidationException.class));
-			assertThat(e.getCause().getMessage(), endsWith("var1 is mandatory]"));
-		}
+		PropertyFileException e = assertThrows(PropertyFileException.class, spyPropertyFile::load);
+		assertInstanceOf(SchemaValidationException.class, e.getCause());
+		assertTrue(e.getCause().getMessage().endsWith("var1 is mandatory]"));
 	}
 
 	@Test
@@ -333,7 +326,7 @@ public class PropertyFileTest {
 
 		spyPropertyFile.load();
 
-		assertThat(spyPropertyFile.get("a.var1"), instanceOf(Object[].class));
+		assertInstanceOf(Object[].class, spyPropertyFile.get("a.var1"));
 	}
 
 	@Test
@@ -346,12 +339,9 @@ public class PropertyFileTest {
 				+ "}";
 		PropertyFile spyPropertyFile = preparePropertyFile(schema, properties);
 
-		try {
-			spyPropertyFile.load();
-		} catch (PropertyFileException e) {
-			assertThat(e.getCause(), instanceOf(SchemaValidationException.class));
-			assertThat(e.getCause().getMessage(), endsWith("var1[0] = 1; value has wrong type, it must be a string, var1[1] = 2; value has wrong type, it must be a string]"));
-		}
+		PropertyFileException e = assertThrows(PropertyFileException.class, spyPropertyFile::load);
+		assertInstanceOf(SchemaValidationException.class, e.getCause());
+		assertTrue(e.getCause().getMessage().endsWith("var1[0] = 1; value has wrong type, it must be a string, var1[1] = 2; value has wrong type, it must be a string]"));
 	}
 
 	@Test
@@ -382,7 +372,7 @@ public class PropertyFileTest {
 
 		spyPropertyFile.load();
 
-		assertThat(spyPropertyFile.get("a.varname1.varname3[0].varname1"), instanceOf(Boolean.class));
+		assertInstanceOf(Boolean.class, spyPropertyFile.get("a.varname1.varname3[0].varname1"));
 	}
 
 	@Test
@@ -411,11 +401,8 @@ public class PropertyFileTest {
 				"}";
 		PropertyFile spyPropertyFile = preparePropertyFile(schema, properties);
 
-		try {
-			spyPropertyFile.load();
-		} catch (PropertyFileException e) {
-			assertThat(e.getCause(), instanceOf(SchemaValidationException.class));
-			assertThat(e.getCause().getMessage(), endsWith("varname1.varname3[0].varname1 = text; value has wrong type, it must be a boolean]"));
-		}
+		PropertyFileException e = assertThrows(PropertyFileException.class, spyPropertyFile::load);
+		assertInstanceOf(SchemaValidationException.class, e.getCause());
+		assertTrue(e.getCause().getMessage().endsWith("varname1.varname3[0].varname1 = text; value has wrong type, it must be a boolean]"));
 	}
 }

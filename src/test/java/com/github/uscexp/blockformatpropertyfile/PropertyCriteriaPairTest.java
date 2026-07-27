@@ -1,9 +1,10 @@
 package com.github.uscexp.blockformatpropertyfile;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class PropertyCriteriaPairTest {
 
@@ -13,7 +14,7 @@ public class PropertyCriteriaPairTest {
 	private static final String STRING_VALUE = "string";
 	private PropertyStruct propertyStruct;
 	
-	@Before
+	@BeforeEach
 	public void setup() {
 		propertyStruct = new PropertyStruct();
 		propertyStruct.put(OBJECT_KEY, new Object());
@@ -75,84 +76,84 @@ public class PropertyCriteriaPairTest {
 		assertTrue(propertyCriteriaSUT.compare());
 	}
 
-	@Test(expected = ClassCastException.class)
+	@Test
 	public void testCompareClassCastException() throws Exception {
-		
-		PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(STRING_KEY, new Object(), PropertyCondition.EQUAL);
-		propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
-		
-		assertTrue(propertyCriteriaSUT.compare());
+		assertThrows(ClassCastException.class, () -> {
+			PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(STRING_KEY, new Object(), PropertyCondition.EQUAL);
+			propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
+			propertyCriteriaSUT.compare();
+		});
 	}
 
-	@Test(expected = RuntimeException.class)
+	@Test
 	public void testCompareErrorEqualNoCase() throws Exception {
-		
-		PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.EQUAL_NOCASE);
-		propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
-		
-		assertTrue(propertyCriteriaSUT.compare());
+		assertThrows(RuntimeException.class, () -> {
+			PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.EQUAL_NOCASE);
+			propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
+			propertyCriteriaSUT.compare();
+		});
 	}
 
-	@Test(expected = RuntimeException.class)
+	@Test
 	public void testCompareErrorNotEqualNoCase() throws Exception {
-		
-		PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.NOT_EQUAL_NOCASE);
-		propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
-		
-		assertTrue(propertyCriteriaSUT.compare());
+		assertThrows(RuntimeException.class, () -> {
+			PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.NOT_EQUAL_NOCASE);
+			propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
+			propertyCriteriaSUT.compare();
+		});
 	}
 
-	@Test(expected = RuntimeException.class)
+	@Test
 	public void testCompareErrorGreater() throws Exception {
-		
-		PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.GREATER);
-		propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
-		
-		assertTrue(propertyCriteriaSUT.compare());
+		assertThrows(RuntimeException.class, () -> {
+			PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.GREATER);
+			propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
+			propertyCriteriaSUT.compare();
+		});
 	}
 
-	@Test(expected = RuntimeException.class)
+	@Test
 	public void testCompareErrorGreaterEqual() throws Exception {
-		
-		PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.GREATER_EQUAL);
-		propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
-		
-		assertTrue(propertyCriteriaSUT.compare());
+		assertThrows(RuntimeException.class, () -> {
+			PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.GREATER_EQUAL);
+			propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
+			propertyCriteriaSUT.compare();
+		});
 	}
 
-	@Test(expected = RuntimeException.class)
+	@Test
 	public void testCompareErrorSmaller() throws Exception {
-		
-		PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.SMALLER);
-		propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
-		
-		assertTrue(propertyCriteriaSUT.compare());
+		assertThrows(RuntimeException.class, () -> {
+			PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.SMALLER);
+			propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
+			propertyCriteriaSUT.compare();
+		});
 	}
 
-	@Test(expected = RuntimeException.class)
+	@Test
 	public void testCompareErrorSmallerEqual() throws Exception {
-		
-		PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.SMALLER_EQUAL);
-		propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
-		
-		assertTrue(propertyCriteriaSUT.compare());
+		assertThrows(RuntimeException.class, () -> {
+			PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.SMALLER_EQUAL);
+			propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
+			propertyCriteriaSUT.compare();
+		});
 	}
 
-	@Test(expected = RuntimeException.class)
+	@Test
 	public void testCompareErrorContains() throws Exception {
-		
-		PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.CONTAINS);
-		propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
-		
-		assertTrue(propertyCriteriaSUT.compare());
+		assertThrows(RuntimeException.class, () -> {
+			PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.CONTAINS);
+			propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
+			propertyCriteriaSUT.compare();
+		});
 	}
 
-	@Test(expected = RuntimeException.class)
+	@Test
 	public void testCompareErrorContainsNoCase() throws Exception {
-		
-		PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.CONTAINS_NOCASE);
-		propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
-		
-		assertTrue(propertyCriteriaSUT.compare());
+		assertThrows(RuntimeException.class, () -> {
+			PropertyCriteriaPair propertyCriteriaSUT = new PropertyCriteriaPair(OBJECT_KEY, new Object(), PropertyCondition.CONTAINS_NOCASE);
+			propertyCriteriaSUT.extractValueToBeChecked(propertyStruct);
+			propertyCriteriaSUT.compare();
+		});
 	}
 }

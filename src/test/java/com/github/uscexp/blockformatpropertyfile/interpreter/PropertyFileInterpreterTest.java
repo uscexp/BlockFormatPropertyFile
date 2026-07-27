@@ -1,8 +1,10 @@
 package com.github.uscexp.blockformatpropertyfile.interpreter;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import java.net.URI;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.parboiled.errors.GrammarException;
 
 import com.github.uscexp.blockformatpropertyfile.PropertyFile;
@@ -39,7 +41,7 @@ public class PropertyFileInterpreterTest {
 		PropertyFileInterpreter.getInstance().execute(input, propertyFile);
 	}
 
-	@Test(expected = GrammarException.class)
+	@Test
 	public void testExecuteStringWithParsingError() throws Exception {
 
 		String input = "type elementname;  // element type and name\n"
@@ -48,10 +50,10 @@ public class PropertyFileInterpreterTest {
 				+ "}\n";
 		URI file = new URI("fake");
 		PropertyFile propertyFile = new PropertyFile(file, true);
-		PropertyFileInterpreter.getInstance().execute(input, propertyFile);
+		assertThrows(GrammarException.class, () -> PropertyFileInterpreter.getInstance().execute(input, propertyFile));
 	}
 
-	@Test(expected = PropertyFileException.class)
+	@Test
 	public void testExecuteStringWithInterpreterError() throws Exception {
 
 		String input = "type elementname  // element type and name\n"
@@ -60,6 +62,6 @@ public class PropertyFileInterpreterTest {
 				+ "}\n";
 		URI file = new URI("fake");
 		PropertyFile propertyFile = new PropertyFile(file, true);
-		PropertyFileInterpreter.getInstance().execute(input, propertyFile);
+		assertThrows(PropertyFileException.class, () -> PropertyFileInterpreter.getInstance().execute(input, propertyFile));
 	}
 }
