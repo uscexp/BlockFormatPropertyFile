@@ -1,12 +1,12 @@
 /*
- * Copyright (C) 2014 - 2018 by haui - all rights reserved
+ * Copyright (C) 2014 - 2026 by haui - all rights reserved
  */
 package com.github.uscexp.blockformatpropertyfile.interpreter;
 
 import java.util.Date;
 import java.util.UUID;
 
-import org.parboiled.Parboiled;
+import org.parboiled.parser.Parboiled;
 
 import com.github.uscexp.blockformatpropertyfile.PropertyFile;
 import com.github.uscexp.blockformatpropertyfile.exception.PropertyFileException;

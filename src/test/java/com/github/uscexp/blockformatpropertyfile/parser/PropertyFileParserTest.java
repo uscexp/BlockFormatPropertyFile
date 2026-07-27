@@ -1,9 +1,9 @@
 package com.github.uscexp.blockformatpropertyfile.parser;
 
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-import org.junit.Test;
-import org.parboiled.Parboiled;
+import org.junit.jupiter.api.Test;
+import org.parboiled.parser.Parboiled;
 
 import com.github.uscexp.parboiled.extension.nodes.AstTreeNode;
 import com.github.uscexp.parboiled.extension.parser.Parser;

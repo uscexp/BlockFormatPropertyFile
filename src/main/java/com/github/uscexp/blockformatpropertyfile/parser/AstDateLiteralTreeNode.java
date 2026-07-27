@@ -1,13 +1,12 @@
 /*
- * Copyright (C) 2014 - 2018 by haui - all rights reserved
+ * Copyright (C) 2014 - 2026 by haui - all rights reserved
  */
 package com.github.uscexp.blockformatpropertyfile.parser;
 
 import java.util.Calendar;
 
-import javax.xml.bind.DatatypeConverter;
-
 import com.github.uscexp.blockformatpropertyfile.schemavalidation.ValidateableDate;
+import jakarta.xml.bind.DatatypeConverter;
 
 /**
  * Command implementation for the <code>PropertyFileParser</code> rule:
